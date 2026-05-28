@@ -39,12 +39,18 @@
                     <th>#</th>
                     <th>Name</th>
                     <th>Grade</th>
+                    <th>Action</th>
                 </tr>
                 <c:forEach items="${students}" var="s">
                     <tr>
                         <td>${s.id}</td>
                         <td>${s.name}</td>
                         <td>${s.grade}</td>
+                        <td><form action="${pageContext.request.contextPath}/students" method="post">
+                                    <input type="hidden" name="student_id" value="${s.id}"/>
+                                    <input name="action" value="delete"/>
+                                    <button type="submit">Delete</button>
+                                </form></td>
                     </tr>
                 </c:forEach>
             </table>

@@ -28,11 +28,21 @@ public class StudentServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         try{
-            Student student = new Student();
-            student.setName(request.getParameter("name"));
-            student.setGrade(Double.parseDouble(request.getParameter("grade")));
-            studentDAO.addStudent(student);
+            String action = request.getParameter("action");
+            switch (action){
+                case "add":
+                    Student student = new Student();
+                    student.setName(request.getParameter("name"));
+                    student.setGrade(Double.parseDouble(request.getParameter("grade")));
+                    studentDAO.addStudent(student);
+                    break;
+                case "delete":
+                    int s_id = Integer.parseInt(request.getParameter("student_id"));
+                    studentDAO.DeleteStudent(s_id);
+                    break;
+            }
             response.sendRedirect(request.getContextPath()+"/students");
+
         }catch(Exception e){
             throw new ServletException(e);
         }

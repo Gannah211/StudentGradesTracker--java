@@ -35,4 +35,11 @@ public class StudentDAO {
         ps.executeUpdate();
         conn.close();
     }
+    public void DeleteStudent(int id ) throws Exception{
+        Connection conn = DBConnection.getConnection();
+        PreparedStatement ps = conn.prepareStatement("DELETE FROM student WHERE id = ?");
+        ps.setInt(1, id);
+        ps.executeUpdate();
+        conn.close();
+    }
 }
